@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0f0c29, #302b63, #24243e);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 16px;
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+}
+
+/* --- Page Header --- */
+h2 {
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #a78bfa, #60a5fa);
+
+    -webkit-background-clip: text;   /* Safari / older Chrome */
+    background-clip: text;           /* ✅ standard — fixes the warning */
+
+    -webkit-text-fill-color: transparent;
+    color: transparent;              /* ✅ fallback for non-webkit browsers */
+
+    letter-spacing: 0.5px;
+}
+
+h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
+    margin: 18px 0 10px;
+}
+
+/* --- Cards --- */
+.card {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 22px 20px;
+    margin: 12px 0;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border-color 0.3s;
+}
+
+.card:hover {
+    border-color: rgba(167, 139, 250, 0.3);
+}
+
+/* --- Inputs --- */
+input[type="text"],
+input[type="number"],
+input[type="time"] {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 8px 0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+input[type="text"]::placeholder,
+input[type="number"]::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+input:focus {
+    border-color: #a78bfa;
+    background: rgba(167, 139, 250, 0.08);
+}
+
+/* --- Select --- */
+select {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 8px 0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.3s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='rgba(255,255,255,0.4)' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+select option {
+    background: #302b63;
+    color: white;
+}
+
+select:focus {
+    border-color: #a78bfa;
+}
+
+/* --- Button --- */
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s, transform 0.15s, box-shadow 0.3s;
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35);
+}
+
+button:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 28px rgba(124, 58, 237, 0.5);
+}
+
+button:active {
+    transform: translateY(0px);
+}
+
+/* --- User Info block --- */
+#userInfo {
+    font-size: 14px;
+    line-height: 2;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+#userInfo b {
+    color: #a78bfa;
+}
+
+/* --- Result text --- */
+#result {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 2;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: left;
+}
+
+/* --- Canvas Chart --- */
+#sleepChart {
+    margin-top: 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 12px;
+    max-width: 100%;
+}
+
+/* --- Day cards --- */
+#days .card p {
+    font-size: 13px;
+    font-weight: 600;
+    color: #a78bfa;
+    margin-bottom: 8px;
+}
+
+#days .card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 18px;
+}
+
+/* --- Glow orbs in background --- */
+body::before {
+    content: '';
+    position: fixed;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.2), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -100px;
+    left: -80px;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.18), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+}
